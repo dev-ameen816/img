@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>5-Second Image Carousel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 40px;
+            background: #eef1f5;
+        }
+
+        input[type="file"] {
+            padding: 10px 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"]:hover {
+            background: #0056b3;
+        }
+
+        #carousel {
+            width: 340px;
+            height: 260px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #carousel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #info {
+            color: #555;
+            font-size: 14px;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>5-Second Auto Image Carousel</h2>
+
+<input type="file" id="fileInput" accept="image/*" multiple>
+
+<div id="carousel">
+    <p id="info">Select multiple images.</p>
+</div>
+
+<script>
+    let images = [];        
+    let index = 0;          
+    let timer;              
+
+    const input = document.getElementById("fileInput");
+    const carousel = document.getElementById("carousel");
+    const info = document.getElementById("info");
+
+    input.onchange = function () {
+        clearInterval(timer);     
+        images = [];              
+        index = 0;                
+
+        if (input.files.length === 0) return;
+
+        
+        for (let file of input.files) {
+            images.push(URL.createObjectURL(file));
+        }
+
+        
+        carousel.innerHTML = `<p id="info">Starting carousel in 5 seconds...</p>`;
+
+        
+        setTimeout(() => {
+            showImage();  
+
+            
+            timer = setInterval(nextImage, 5000);
+        }, 5000);
+    };
+
+    function showImage() {
+        carousel.innerHTML = `<img src="${images[index]}">`;
+    }
+
+    function nextImage() {
+        index++;
+        if (index >= images.length) index = 0;  
+        showImage();
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>filter</title>
+</head>
+
+<body>
+    <input type="text" id="search" placeholder="type a letter" oninput="filterWords()">
+    <div id="wordList">
+        <p>ronaldo</p>
+        <p>messi</p>
+        <p>hazard</p>
+        <p>james</p>
+        <p>palmer</p>
+        <p>pedro</p>
+        <p>neto</p>
+        <p>fofana</p>
+        <p>trevor</p>
+        <p>caicedo</p>
+    </div>
+</body>
+
+</html>
+<script>
+    function filterWords() {
+        let input = document.getElementById("search").value.toLowerCase();
+        let words = document.querySelectorAll("#wordList p");
+
+
+        Array.from(words).filter(word => {
+            if (word.textContent.toLowerCase().includes(input)) {
+                word.style.display = "block";
+            } else {
+                word.style.display = "none";
+            }
+        });
+    }
+</script>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recharge Card Generator</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+  }
+  h2 { color: #333; }
+
+  .networks img {
+    width: 80px;
+    margin: 10px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 5px;
+  }
+  .networks img.active {
+    border: 2px solid green;
+  }
+
+  .amounts button {
+    margin: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+  }
+
+  input, button {
+    padding: 10px;
+    margin-top: 10px;
+  }
+
+  table {
+    margin: 20px auto;
+    border-collapse: collapse;
+    width: 90%;
+    background: white;
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+  }
+  th {
+    background: #f2f2f2;
+  }
+</style>
+</head>
+<body>
+
+<h2>Recharge Card Generator</h2>
+
+<div class="networks">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/MTN_Logo.svg" alt="MTN" onclick="selectNetwork('MTN', this)">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Airtel_logo.svg" alt="Airtel" onclick="selectNetwork('Airtel', this)">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Glo_Logo.svg" alt="Glo" onclick="selectNetwork('Glo', this)">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/9mobile_logo.svg" alt="9mobile" onclick="selectNetwork('9mobile', this)">
+</div>
+
+<p><strong>Selected Network:</strong> <span id="selectedNetwork">None</span></p>
+
+<div class="amounts">
+  <button onclick="selectAmount(100)">₦100</button>
+  <button onclick="selectAmount(200)">₦200</button>
+  <button onclick="selectAmount(500)">₦500</button>
+  <button onclick="selectAmount(1000)">₦1000</button>
+</div>
+
+<p><strong>Selected Amount:</strong> ₦<span id="selectedAmount">0</span></p>
+
+<button onclick="generateCard()">Generate Card</button>
+
+<p id="cardDisplay" style="margin-top:10px;font-weight:bold;"></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>SN</th>
+      <th>Provider</th>
+      <th>Amount</th>
+      <th>Used</th>
+      <th>PIN</th>
+    </tr>
+  </thead>
+  <tbody id="cardTable"></tbody>
+</table>
+
+
+</body>
+</html>
+
+<script>
+let selectedNetwork = '';
+let selectedAmount = 0;
+let count = 0;
+
+function selectNetwork(network, element) {
+  selectedNetwork = network;
+  document.getElementById('selectedNetwork').textContent = network;
+  document.querySelectorAll('.networks img').forEach(img => img.classList.remove('active'));
+  element.classList.add('active');
+}
+
+function selectAmount(amount) {
+  selectedAmount = amount;
+  document.getElementById('selectedAmount').textContent = amount;
+}
+
+function generateCard() {
+  if (!selectedNetwork || selectedAmount === 0) {
+    alert("Please select a network and amount first!");
+    return;
+  }
+
+  // Generate random 12-digit pin
+  let pin = '';
+  for (let i = 0; i < 12; i++) {
+    pin += Math.floor(Math.random() * 10);
+  }
+
+  count++;
+  document.getElementById('cardDisplay').textContent = 
+    `Generated ${selectedNetwork} Recharge: ₦${selectedAmount} - PIN: ${pin}`;
+
+  // Add to table
+  let table = document.getElementById('cardTable');
+  let row = table.insertRow();
+  row.insertCell(0).textContent = count;
+  row.insertCell(1).textContent = selectedNetwork;
+  row.insertCell(2).textContent = selectedAmount;
+  row.insertCell(3).textContent = "false";
+  row.insertCell(4).textContent = pin;
+}
+</script>
